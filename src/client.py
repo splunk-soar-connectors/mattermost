@@ -16,13 +16,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from bs4 import BeautifulSoup
 import httpx
+from bs4 import BeautifulSoup
 from soar_sdk.exceptions import ActionFailure
 
 from .auth import build_oauth_auth, build_pat_auth
 from .consts import MATTERMOST_API_BASE_URL
-
 
 if TYPE_CHECKING:
     from .asset import Asset

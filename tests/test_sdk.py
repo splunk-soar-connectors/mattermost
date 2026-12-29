@@ -25,7 +25,6 @@ from src.actions._helpers import (
 )
 from src.actions.list_channels import ListChannelsParams, list_channels
 from src.actions.list_posts import ListPostsOutput, ListPostsParams, list_posts
-from src.actions.send_message import SendMessageOutput
 from src.actions.list_teams import ListTeamsOutput, list_teams
 from src.actions.list_users import (
     ListUsersOutput,
@@ -34,17 +33,18 @@ from src.actions.list_users import (
     list_users,
 )
 from src.actions.make_request import MattermostMakeRequestParams, make_request
+from src.actions.send_message import SendMessageOutput
 from src.actions.upload_file import UploadFileOutput, UploadFileParams, upload_file
 from src.app import app
+from src.asset import Asset
 from src.auth import (
+    _oauth_http_client,
     authorize_and_probe_current_user,
     build_oauth_client,
     complete_oauth_authorization,
     migrate_legacy_oauth_state,
-    _oauth_http_client,
     probe_current_user,
 )
-from src.asset import Asset
 from src.client import _request_with_auth, call_mattermost, parse_json_response
 
 

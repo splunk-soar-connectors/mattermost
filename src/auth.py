@@ -28,6 +28,7 @@ from soar_sdk.auth import (
 from soar_sdk.auth.client import OAuthClientError, OAuthToken
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.shims.phantom.encryption_helper import encryption_helper
+
 from .consts import (
     MATTERMOST_ACCESS_TOKEN_URL,
     MATTERMOST_API_BASE_URL,
@@ -35,7 +36,6 @@ from .consts import (
     MATTERMOST_CURRENT_USER_ENDPOINT,
     MATTERMOST_TC_STATUS_SLEEP,
 )
-
 
 if TYPE_CHECKING:
     from .asset import Asset

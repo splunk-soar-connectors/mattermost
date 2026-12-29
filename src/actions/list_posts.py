@@ -24,13 +24,13 @@ from ..consts import (
     MATTERMOST_LIST_POSTS_ENDPOINT,
     MATTERMOST_NO_POSTS_FOUND,
 )
-from .list_users import ParticipantOutput
 from ._helpers import (
     _process_posts,
     _resolve_channel_id,
     _resolve_team_id,
     _validate_and_convert_time,
 )
+from .list_users import ParticipantOutput
 
 
 class ListPostsParams(Params):

@@ -21,7 +21,6 @@ from soar_sdk.auth import create_oauth_callback_handler
 from .auth import build_oauth_client
 from .consts import MATTERMOST_OAUTH_CALLBACK_ROUTE, MATTERMOST_OAUTH_SUCCESS_MSG
 
-
 if TYPE_CHECKING:
     from soar_sdk.app import App
 

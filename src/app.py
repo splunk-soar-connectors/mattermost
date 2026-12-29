@@ -34,7 +34,6 @@ from .consts import (
 )
 from .webhooks import register_oauth_webhook
 
-
 logger = getLogger()
 
 

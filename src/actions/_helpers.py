@@ -37,7 +37,6 @@ from ..consts import (
     MATTERMOST_TIMESTAMP_VALIDATION_FAILED_MSG,
 )
 
-
 if TYPE_CHECKING:
     from ..asset import Asset
 
