@@ -46,9 +46,7 @@ class ListChannelsOutput(PermissiveActionOutput):
         cef_types=["mattermost channel"],
         example_values=["off-topic"],
     )
-    display_name: str | None = OutputField(
-        column_name="Display Name", example_values=["Off-Topic"]
-    )
+    display_name: str | None = OutputField(column_name="Display Name", example_values=["Off-Topic"])
     type: str | None = OutputField(column_name="Type", example_values=["O"])
     total_msg_count: float | None = OutputField(
         column_name="Total Message Count", example_values=[0]

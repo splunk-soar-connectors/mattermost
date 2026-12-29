@@ -47,9 +47,7 @@ class SendMessageOutput(PermissiveActionOutput):
     id: str | None = OutputField(
         column_name="Message ID", example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"]
     )
-    message: str | None = OutputField(
-        column_name="Message", example_values=["Hey, guys how r u?"]
-    )
+    message: str | None = OutputField(column_name="Message", example_values=["Hey, guys how r u?"])
     user_id: str | None = OutputField(
         column_name="User ID", example_values=["hrfxwdb7gtdjzbzqscix7edyeh"]
     )
@@ -58,21 +56,15 @@ class SendMessageOutput(PermissiveActionOutput):
         cef_types=["mattermost channel"],
         example_values=["9fm7epgq9b8x3ekb3frhid5kaw"],
     )
-    create_at: float | None = OutputField(
-        column_name="Created At", example_values=[1535458197064]
-    )
-    update_at: float | None = OutputField(
-        column_name="Updated At", example_values=[1535458197064]
-    )
+    create_at: float | None = OutputField(column_name="Created At", example_values=[1535458197064])
+    update_at: float | None = OutputField(column_name="Updated At", example_values=[1535458197064])
     delete_at: float | None = OutputField(example_values=[0])
     edit_at: float | None = OutputField(example_values=[1535458199241])
     hashtags: str | None = None
     is_pinned: bool | None = None
     original_id: str | None = OutputField(example_values=["uinosfs9a3r9dgay15epdn39qy"])
     parent_id: str | None = OutputField(example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"])
-    pending_post_id: str | None = OutputField(
-        example_values=["uinosfs9a3r9dgay15epdn39qy"]
-    )
+    pending_post_id: str | None = OutputField(example_values=["uinosfs9a3r9dgay15epdn39qy"])
     root_id: str | None = OutputField(example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"])
     type: str | None = None
     reply_count: float | None = OutputField(example_values=[0])
@@ -80,9 +72,7 @@ class SendMessageOutput(PermissiveActionOutput):
     participants: list[ParticipantOutput] | None = None
 
 
-def send_message(
-    params: SendMessageParams, soar: SOARClient, asset: Asset
-) -> SendMessageOutput:
+def send_message(params: SendMessageParams, soar: SOARClient, asset: Asset) -> SendMessageOutput:
     """Send a message to a Mattermost channel."""
     team_id = _resolve_team_id(params.team, asset)
     channel_id = _resolve_channel_id(team_id, params.channel, asset)

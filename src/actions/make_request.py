@@ -70,15 +70,12 @@ def _parse_body(value: str | None) -> Any:
         raise ActionFailure("Invalid JSON in the body parameter.") from exc
 
 
-def make_request(
-    params: MattermostMakeRequestParams, asset: Asset
-) -> MakeRequestOutput:
+def make_request(params: MattermostMakeRequestParams, asset: Asset) -> MakeRequestOutput:
     """Send an arbitrary authenticated request to a Mattermost API endpoint."""
     endpoint = params.endpoint.strip()
     if endpoint.lower().startswith(("http://", "https://")):
         raise ActionFailure(
-            "Do not include the server URL in the endpoint. "
-            "Only the Mattermost API path is needed."
+            "Do not include the server URL in the endpoint. Only the Mattermost API path is needed."
         )
     if not endpoint.strip("/"):
         raise ActionFailure("The endpoint parameter must contain an API path.")

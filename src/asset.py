@@ -18,9 +18,7 @@ from soar_sdk.asset import AssetField, BaseAsset
 class Asset(BaseAsset):
     """Mattermost server and authentication configuration."""
 
-    server_url: str = AssetField(
-        description="Server URL (e.g. http://10.10.10.10:8080)"
-    )
+    server_url: str = AssetField(description="Server URL (e.g. http://10.10.10.10:8080)")
     verify_server_cert: bool = AssetField(
         description="Verify server certificate", required=False, default=True
     )

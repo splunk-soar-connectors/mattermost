@@ -49,14 +49,10 @@ def build_pat_auth(asset: Asset) -> StaticTokenAuth:
     return StaticTokenAuth(asset.personal_token)
 
 
-def _build_oauth_config(
-    asset: Asset, *, redirect_uri: str | None = None
-) -> OAuthConfig:
+def _build_oauth_config(asset: Asset, *, redirect_uri: str | None = None) -> OAuthConfig:
     """Build the per-server Mattermost OAuth configuration."""
     server_url = asset.server_url.rstrip("/")
-    authorization_endpoint = MATTERMOST_AUTHORIZE_URL.split("?")[0].format(
-        server_url=server_url
-    )
+    authorization_endpoint = MATTERMOST_AUTHORIZE_URL.split("?")[0].format(server_url=server_url)
     token_endpoint = MATTERMOST_ACCESS_TOKEN_URL.format(server_url=server_url)
     return OAuthConfig(
         client_id=asset.client_id,
@@ -130,9 +126,7 @@ def migrate_legacy_oauth_state(asset: Asset) -> None:
     auth_state.put_all(current_state)
 
 
-def build_oauth_client(
-    asset: Asset, *, redirect_uri: str | None = None
-) -> SOARAssetOAuthClient:
+def build_oauth_client(asset: Asset, *, redirect_uri: str | None = None) -> SOARAssetOAuthClient:
     """Build an OAuth client backed by the asset's persisted auth state."""
     migrate_legacy_oauth_state(asset)
     return SOARAssetOAuthClient(

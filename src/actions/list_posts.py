@@ -48,20 +48,14 @@ class ListPostsParams(Params):
         primary=True,
         cef_types=["mattermost channel"],
     )
-    start_time: str | None = Param(
-        required=False, description="Start time in formatted timestamp"
-    )
-    end_time: str | None = Param(
-        required=False, description="End time in formatted timestamp"
-    )
+    start_time: str | None = Param(required=False, description="Start time in formatted timestamp")
+    end_time: str | None = Param(required=False, description="End time in formatted timestamp")
 
 
 class PostPropsOutput(PermissiveActionOutput):
     """Post properties returned by Mattermost."""
 
-    addedUsername: str | None = OutputField(
-        cef_types=["user name"], example_values=["test-name"]
-    )
+    addedUsername: str | None = OutputField(cef_types=["user name"], example_values=["test-name"])
     username: str | None = OutputField(
         cef_types=["user name"], column_name="User Name", example_values=["admin"]
     )
@@ -105,9 +99,7 @@ class ListPostsOutput(PermissiveActionOutput):
         column_name="Post ID", example_values=["rb19t6ggfj81bk1txxtcw13kir"]
     )
     message: str | None = OutputField(column_name="Message", example_values=["Test"])
-    type: str | None = OutputField(
-        column_name="Type", example_values=["system_join_channel"]
-    )
+    type: str | None = OutputField(column_name="Type", example_values=["system_join_channel"])
     user_id: str | None = OutputField(
         column_name="User ID", example_values=["zxutg6e6ibgyxjmpee7wjsmc5a"]
     )
@@ -120,23 +112,15 @@ class ListPostsOutput(PermissiveActionOutput):
     file_ids: list[str] | None = OutputField(
         column_name="File ID", example_values=["e4yq14jxd3ra5pmcsjeqjw3j7o"]
     )
-    create_at: float | None = OutputField(
-        column_name="Created At", example_values=[1541079654322]
-    )
-    edit_at: float | None = OutputField(
-        column_name="Edited At", example_values=[1535007704567]
-    )
-    update_at: float | None = OutputField(
-        column_name="Updated At", example_values=[1541079654322]
-    )
+    create_at: float | None = OutputField(column_name="Created At", example_values=[1541079654322])
+    edit_at: float | None = OutputField(column_name="Edited At", example_values=[1535007704567])
+    update_at: float | None = OutputField(column_name="Updated At", example_values=[1541079654322])
     delete_at: float | None = OutputField(example_values=[0])
     hashtags: str | None = None
     is_pinned: bool | None = None
     original_id: str | None = OutputField(example_values=["uinosfs9a3r9dgay15epdn39qy"])
     parent_id: str | None = OutputField(example_values=["fsn1bn4nwjdwpmbuqch5fp9xnh"])
-    pending_post_id: str | None = OutputField(
-        example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"]
-    )
+    pending_post_id: str | None = OutputField(example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"])
     root_id: str | None = OutputField(example_values=["fsn1bn4nwjdwpmbuqch5fp9xnh"])
     reply_count: float | None = OutputField(example_values=[0])
     last_reply_at: float | None = OutputField(example_values=[0])
@@ -150,13 +134,9 @@ class ListPostsSummary(ActionOutput):
     total_posts: int = OutputField(example_values=[5])
 
 
-def list_posts(
-    params: ListPostsParams, soar: SOARClient, asset: Asset
-) -> list[ListPostsOutput]:
+def list_posts(params: ListPostsParams, soar: SOARClient, asset: Asset) -> list[ListPostsOutput]:
     """List posts from a channel, optionally constrained by timestamps."""
-    start_time = (
-        _validate_and_convert_time(params.start_time) if params.start_time else None
-    )
+    start_time = _validate_and_convert_time(params.start_time) if params.start_time else None
     end_time = _validate_and_convert_time(params.end_time) if params.end_time else None
     if start_time is not None and end_time is not None and start_time >= end_time:
         raise ActionFailure(MATTERMOST_INVALID_TIME_RANGE)

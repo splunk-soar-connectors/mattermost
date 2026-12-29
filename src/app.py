@@ -75,9 +75,7 @@ def create_mattermost_app() -> App:
             if response.is_success:
                 logger.progress(MATTERMOST_TEST_CONNECTIVITY_PASSED_MSG)
                 return
-            if response.status_code != 401 or not (
-                asset.client_id and asset.client_secret
-            ):
+            if response.status_code != 401 or not (asset.client_id and asset.client_secret):
                 parse_json_response(response)
 
         redirect_uri = app.get_webhook_url(MATTERMOST_OAUTH_CALLBACK_ROUTE)

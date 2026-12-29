@@ -148,15 +148,11 @@ def parse_json_response(response: httpx.Response) -> Any:
             soup = BeautifulSoup(response.text, "html.parser")
             for element in soup(["script", "style", "footer", "nav"]):
                 element.extract()
-            error_text = "\n".join(
-                line.strip() for line in soup.text.split("\n") if line.strip()
-            )
+            error_text = "\n".join(line.strip() for line in soup.text.split("\n") if line.strip())
         except Exception:
             error_text = "Cannot parse error details"
 
-        message = (
-            f"Status Code: {response.status_code}. Data from server:\n{error_text}\n"
-        )
+        message = f"Status Code: {response.status_code}. Data from server:\n{error_text}\n"
         if response.status_code in [200, 201, 204]:
             message = f"Status Code: {response.status_code}. Data from server:\nInvalid URL. Cannot parse response.\n"
         elif response.status_code == 403:

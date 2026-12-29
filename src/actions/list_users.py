@@ -72,12 +72,8 @@ class UserOutput(PermissiveActionOutput):
         cef_types=["email"],
         example_values=["test.user@mattermost.com"],
     )
-    first_name: str | None = OutputField(
-        column_name="First Name", example_values=["test"]
-    )
-    last_name: str | None = OutputField(
-        column_name="Last Name", example_values=["user"]
-    )
+    first_name: str | None = OutputField(column_name="First Name", example_values=["test"])
+    last_name: str | None = OutputField(column_name="Last Name", example_values=["user"])
     roles: str | None = OutputField(
         column_name="Roles",
         example_values=["system_user system_user_access_token system_post_all"],
@@ -122,9 +118,7 @@ class ListUsersSummary(ActionOutput):
     total_users: int = OutputField(example_values=[9])
 
 
-def list_users(
-    params: ListUsersParams, soar: SOARClient, asset: Asset
-) -> list[ListUsersOutput]:
+def list_users(params: ListUsersParams, soar: SOARClient, asset: Asset) -> list[ListUsersOutput]:
     """List users, optionally restricted to one Mattermost team."""
     extra_params = {}
     if params.team:

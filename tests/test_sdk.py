@@ -353,9 +353,7 @@ def test_list_teams_output_preserves_legacy_fields_and_extra_values() -> None:
     assert output.model_dump()["legacy_extra"] == {"key": "value"}
 
 
-@pytest.mark.parametrize(
-    "output_type", [ListPostsOutput, SendMessageOutput, UploadFileOutput]
-)
+@pytest.mark.parametrize("output_type", [ListPostsOutput, SendMessageOutput, UploadFileOutput])
 def test_post_outputs_preserve_structured_participants(output_type: type) -> None:
     participant = {
         "id": "user-id",
@@ -389,9 +387,7 @@ def test_call_mattermost_falls_back_to_oauth_after_pat_401() -> None:
 
     assert response is oauth_response
     assert request.call_count == 2
-    assert (
-        request.call_args_list[0].kwargs["auth"].__class__.__name__ == "StaticTokenAuth"
-    )
+    assert request.call_args_list[0].kwargs["auth"].__class__.__name__ == "StaticTokenAuth"
 
 
 def test_call_mattermost_does_not_initialize_oauth_for_valid_pat() -> None:
@@ -539,9 +535,7 @@ def test_create_post_sends_legacy_serialized_body() -> None:
     with patch("src.actions._helpers.call_mattermost", return_value=response) as call:
         _create_post({"channel_id": "channel-id", "message": "hello"}, _asset())
 
-    assert call.call_args.kwargs["data"] == (
-        '{"channel_id": "channel-id", "message": "hello"}'
-    )
+    assert call.call_args.kwargs["data"] == ('{"channel_id": "channel-id", "message": "hello"}')
 
 
 @pytest.mark.parametrize(
@@ -615,9 +609,7 @@ def test_upload_file_uses_basename_for_multipart_filename() -> None:
 
 def test_make_request_is_registered_and_passes_request_parameters() -> None:
     response = httpx.Response(200, text='{"id":"user-id"}')
-    with patch(
-        "src.actions.make_request.call_mattermost", return_value=response
-    ) as call:
+    with patch("src.actions.make_request.call_mattermost", return_value=response) as call:
         output = make_request(
             MattermostMakeRequestParams(
                 http_method="GET",
@@ -753,9 +745,7 @@ def test_process_posts_stops_at_end_time() -> None:
 def test_process_posts_preserves_legacy_end_time_fallback() -> None:
     older_posts = [{"id": "old", "create_at": 100}]
 
-    with patch(
-        "src.actions._helpers._get_posts", side_effect=[[], older_posts]
-    ) as get_posts:
+    with patch("src.actions._helpers._get_posts", side_effect=[[], older_posts]) as get_posts:
         result = _process_posts("/posts", _asset(), None, 200)
 
     assert result == older_posts

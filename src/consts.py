@@ -27,7 +27,9 @@ MATTERMOST_AUTHORIZE_URL = (
 )
 MATTERMOST_ACCESS_TOKEN_URL = "{server_url}/oauth/access_token"  # noqa: S105
 MATTERMOST_OAUTH_CALLBACK_ROUTE = "oauth_callback"
-MATTERMOST_OAUTH_SUCCESS_MSG = "Code received. Please close this window, the action will continue to get new token."
+MATTERMOST_OAUTH_SUCCESS_MSG = (
+    "Code received. Please close this window, the action will continue to get new token."
+)
 
 MATTERMOST_TEAM_NOT_FOUND_MSG = "Team with given name or ID not found"
 MATTERMOST_CHANNEL_NOT_FOUND_MSG = "Channel with given name or ID not found"
@@ -41,7 +43,9 @@ MATTERMOST_INVALID_TIME_RANGE = (
     "Invalid time range. 'end_time' should be greater than 'start_time'."
 )
 MATTERMOST_NEGATIVE_TIME = "Invalid time. Time cannot be negative."
-MATTERMOST_TIMESTAMP_VALIDATION_FAILED_MSG = "Incorrect timestamp format, please enter in YYYY-MM-DD or valid ISO 8601 timestamp format."
+MATTERMOST_TIMESTAMP_VALIDATION_FAILED_MSG = (
+    "Incorrect timestamp format, please enter in YYYY-MM-DD or valid ISO 8601 timestamp format."
+)
 MATTERMOST_TIMESTAMP_CONVERSION_FAILED_MSG = (
     "Cannot convert given timestamp into valid millisecond epoch"
 )

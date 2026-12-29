@@ -60,9 +60,7 @@ def _paginate_all(
 
     while page < MATTERMOST_MAX_GENERIC_PAGES:
         query = {"page": page, **(extra_params or {})}
-        payload = parse_json_response(
-            call_mattermost("GET", endpoint, asset, params=query)
-        )
+        payload = parse_json_response(call_mattermost("GET", endpoint, asset, params=query))
         if not payload:
             return results
         results.extend(payload)
@@ -80,9 +78,7 @@ def _resolve_team_id(team: str, asset: Asset) -> str:
 
     while page < MATTERMOST_MAX_GENERIC_PAGES:
         payload = parse_json_response(
-            call_mattermost(
-                "GET", MATTERMOST_TEAMS_ENDPOINT, asset, params={"page": page}
-            )
+            call_mattermost("GET", MATTERMOST_TEAMS_ENDPOINT, asset, params={"page": page})
         )
         if not payload:
             raise ActionFailure(MATTERMOST_TEAM_NOT_FOUND_MSG)
@@ -110,9 +106,7 @@ def _list_all_teams(asset: Asset) -> list[dict[str, Any]]:
 
     while page < MATTERMOST_MAX_GENERIC_PAGES:
         payload = parse_json_response(
-            call_mattermost(
-                "GET", MATTERMOST_TEAMS_ENDPOINT, asset, params={"page": page}
-            )
+            call_mattermost("GET", MATTERMOST_TEAMS_ENDPOINT, asset, params={"page": page})
         )
         if not payload:
             return results
@@ -153,11 +147,7 @@ def _list_all_channels(team_id: str, asset: Asset) -> list[dict[str, Any]]:
     """Return public and private channels visible to the current user."""
     endpoint = MATTERMOST_LIST_CHANNELS_ENDPOINT.format(team=team_id)
     channels = parse_json_response(call_mattermost("GET", endpoint, asset))
-    return [
-        channel
-        for channel in channels
-        if str(channel.get("type", "")).lower() in {"o", "p"}
-    ]
+    return [channel for channel in channels if str(channel.get("type", "")).lower() in {"o", "p"}]
 
 
 def _create_post(request_data: dict[str, Any], asset: Asset) -> dict[str, Any]:
@@ -204,9 +194,7 @@ def _get_posts(
 
     while page < MATTERMOST_MAX_POST_PAGES and len(results) < MATTERMOST_MAX_POSTS:
         params["page"] = page
-        payload = parse_json_response(
-            call_mattermost("GET", endpoint, asset, params=params)
-        )
+        payload = parse_json_response(call_mattermost("GET", endpoint, asset, params=params))
         if not payload["posts"]:
             break
 
@@ -239,9 +227,7 @@ def _process_posts(
 ) -> list[dict[str, Any]]:
     """Fetch posts for the requested time range."""
     if not end_time:
-        return _get_posts(
-            endpoint, asset, {"since": start_time} if start_time else None
-        )
+        return _get_posts(endpoint, asset, {"since": start_time} if start_time else None)
 
     if not start_time:
         posts = _get_posts(endpoint, asset, {"since": end_time})

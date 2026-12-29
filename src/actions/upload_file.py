@@ -98,9 +98,7 @@ class UploadFileOutput(PermissiveActionOutput):
     id: str | None = OutputField(
         column_name="Message ID", example_values=["uinosfs9a3r9dgay15epdn39qy"]
     )
-    message: str | None = OutputField(
-        column_name="Message", example_values=["Upload file"]
-    )
+    message: str | None = OutputField(column_name="Message", example_values=["Upload file"])
     user_id: str | None = OutputField(
         column_name="User ID", example_values=["nj9wemswb7f4zykdetw9egbwuo"]
     )
@@ -112,21 +110,15 @@ class UploadFileOutput(PermissiveActionOutput):
     file_ids: list[str] | None = OutputField(
         column_name="File ID", example_values=["1ioo54wdtpnq7eddp9yc5jikhy"]
     )
-    create_at: float | None = OutputField(
-        column_name="Created At", example_values=[1535533720541]
-    )
-    update_at: float | None = OutputField(
-        column_name="Updated At", example_values=[1535533720541]
-    )
+    create_at: float | None = OutputField(column_name="Created At", example_values=[1535533720541])
+    update_at: float | None = OutputField(column_name="Updated At", example_values=[1535533720541])
     delete_at: float | None = OutputField(example_values=[0])
     edit_at: float | None = OutputField(example_values=[1535533798521])
     hashtags: str | None = None
     is_pinned: bool | None = None
     original_id: str | None = OutputField(example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"])
     parent_id: str | None = OutputField(example_values=["uinosfs9a3r9dgay15epdn39qy"])
-    pending_post_id: str | None = OutputField(
-        example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"]
-    )
+    pending_post_id: str | None = OutputField(example_values=["g9rit1zsx3ngzbs1srtx8tu5fe"])
     root_id: str | None = OutputField(example_values=["uinosfs9a3r9dgay15epdn39qy"])
     type: str | None = None
     metadata: MetadataOutput | None = None
@@ -135,9 +127,7 @@ class UploadFileOutput(PermissiveActionOutput):
     participants: list[ParticipantOutput] | None = None
 
 
-def upload_file(
-    params: UploadFileParams, soar: SOARClient, asset: Asset
-) -> UploadFileOutput:
+def upload_file(params: UploadFileParams, soar: SOARClient, asset: Asset) -> UploadFileOutput:
     """Upload a SOAR vault file and create a Mattermost post for it."""
     attachments = soar.vault.get_attachment(vault_id=params.vault_id)
     if not attachments:
@@ -173,9 +163,7 @@ def upload_file(
     post = _create_post(
         {
             "channel_id": channel_id,
-            "message": (
-                MATTERMOST_FILE_UPLOAD_MSG if params.message is None else params.message
-            ),
+            "message": (MATTERMOST_FILE_UPLOAD_MSG if params.message is None else params.message),
             "file_ids": [file_info["id"] for file_info in file_infos],
         },
         asset,

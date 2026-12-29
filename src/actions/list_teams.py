@@ -47,9 +47,7 @@ class ListTeamsOutput(PermissiveActionOutput):
         column_name="Invite ID", example_values=["xo3gnntbfbg5bnirx7i1uqujc"]
     )
     allow_open_invite: bool | None = OutputField(column_name="Allow Open Invite")
-    allowed_domains: str | None = OutputField(
-        cef_types=["domain"], example_values=["example.com"]
-    )
+    allowed_domains: str | None = OutputField(cef_types=["domain"], example_values=["example.com"])
     company_name: str | None = None
     create_at: float | None = OutputField(example_values=[1534856540543])
     delete_at: float | None = OutputField(example_values=[0])
